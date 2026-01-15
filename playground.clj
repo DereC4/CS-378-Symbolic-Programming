@@ -1,0 +1,21 @@
+(cons 'a nil)
+;; (a)
+(def derek '(a b c))
+(+ 2 3)
+;; 5
+(first '(a b c)) 
+;; a
+(rest '(a b c))
+;; (b c)
+(cons 'd '(a b c))
+;; (d a b c)
+(first '((a b) (c d)))
+;; (a b)
+(rest '((a b) (c d)))
+;; ((c d))
+(first (rest '((a b) (c d))))
+;; (c d)
+(rest (rest '((a b) (c d))))
+;; ()
+(Math/sqrt 2)
+;; 1.41.....
