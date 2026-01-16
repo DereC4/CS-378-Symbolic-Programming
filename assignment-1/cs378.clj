@@ -220,5 +220,8 @@
 
 ; (mapcat fn lst) is like mapcan in Lisp.
 
+(defn sum lst
+  ())
+
 (defn exit [] (System/exit 0))
 (defn quit [] (System/exit 0))
