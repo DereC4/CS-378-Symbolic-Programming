@@ -19,3 +19,4 @@
 ;; ()
 (Math/sqrt 2)
 ;; 1.41.....
+(load-file "cs378.clj")
