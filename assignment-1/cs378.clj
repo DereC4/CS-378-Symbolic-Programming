@@ -221,8 +221,9 @@
 ; (mapcat fn lst) is like mapcan in Lisp.
 
 (defn sum [list]
-  (+ (first list) (sum(rest list))
-  ))
+  (if (empty? list)
+    0
+    (+ (first list) (sum (rest list)))))
 
 (defn sumtr [list]
   ())
