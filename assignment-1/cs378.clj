@@ -233,5 +233,8 @@
     answer
     (sumtr (rest list) (+ answer (first list)))))
 
+(defn sumr [list]
+  reduce + 0 list)
+
 (defn exit [] (System/exit 0))
 (defn quit [] (System/exit 0))
