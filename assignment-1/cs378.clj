@@ -225,8 +225,13 @@
     0
     (+ (first list) (sum (rest list)))))
 
-(defn sumtr [list]
-  ())
+;; A function is tail recursive if it either
+;; returns an answer directly, e.g return 0;
+;; the answer is exactly the result of a recursive call, return myself( something);
+(defn sumtr [list answer]
+  (if (empty? list)
+    answer
+    (sumtr (rest list) (+ answer (first list)))))
 
 (defn exit [] (System/exit 0))
 (defn quit [] (System/exit 0))
