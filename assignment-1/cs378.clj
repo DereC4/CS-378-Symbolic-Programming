@@ -236,10 +236,16 @@
 (defn sumr [list]
   reduce + 0 list)
 
-(defn sum-of-squares [list]
+(defn sumsq  [list]
   (if (empty? list)
     0
-    (+ (square (first list)) (sum-of-squares (rest list)))))
+    (+ (square (first list)) (sumsq (rest list)))))
+
+(defn sumsqtr [list answer]
+  (if (empty? list)
+    answer
+    (sumsqtr (rest list) (+ answer (first list))))
+  )
 
 (defn exit [] (System/exit 0))
 (defn quit [] (System/exit 0))
