@@ -234,7 +234,7 @@
     (sumtr (rest list) (+ answer (first list)))))
 
 (defn sumr [list]
-  reduce + 0 list)
+  (reduce + 0 (list)))
 
 (defn sumsq  [list]
   (if (empty? list)
@@ -248,7 +248,9 @@
   )
 
 (defn sumsqmr [list]
-  reduce + 0 list)
+  (reduce + 0 (map square list)))
+;; use a 0 here as the initial value of this accumulator
+;; 0 then 4 then 13 
 
 (defn exit [] (System/exit 0))
 (defn quit [] (System/exit 0))
