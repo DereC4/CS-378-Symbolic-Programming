@@ -265,6 +265,12 @@
       (union (rest lsta) lstb))))
 ;; ok they said tail recursive but they said only two parameters admashdmjashdnj
 
+(defn set-difference [lsta lstb]
+  (if (empty? lsta)
+    '()
+    (if (member (first lsta) lstb)
+      (set-difference (rest lsta) lstb)
+      (cons (first lsta) (set-difference (rest lsta) lstb)))))
 
 (defn exit [] (System/exit 0))
 (defn quit [] (System/exit 0))
