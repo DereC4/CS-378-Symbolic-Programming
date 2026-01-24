@@ -244,8 +244,11 @@
 (defn sumsqtr [list answer]
   (if (empty? list)
     answer
-    (sumsqtr (rest list) (+ answer (first list))))
+    (sumsqtr (rest list) (+ answer (square(first(list))))))
   )
+
+(defn sumsqmr [list]
+  reduce + 0 list)
 
 (defn exit [] (System/exit 0))
 (defn quit [] (System/exit 0))
