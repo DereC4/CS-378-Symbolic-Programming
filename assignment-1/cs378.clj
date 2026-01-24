@@ -253,7 +253,8 @@
 ;; 0 then 4 then 13 
 
 (defn stdev [lstnum]
-  (-(/ (sumsq (lstnum)) (count (lstnum))) (/ (sum(lstnum)) (count (lstnum)))) )
+  (-(/ (sumsq lstnum) (count lstnum)) (/ (sum lstnum) (count lstnum))) )
+;; dont put inputs in parenthesis
 
 (defn exit [] (System/exit 0))
 (defn quit [] (System/exit 0))
