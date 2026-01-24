@@ -255,6 +255,16 @@
 (defn stdev [lstnum]
   (sqrt (-(/ (sumsq lstnum) (count lstnum)) (square (/ (sum lstnum) (count lstnum))))) )
 ;; dont put inputs in parenthesis
+;; anything you DO needs to be inside ( )
+
+(defn union [lsta lstb]
+  (if (empty? lsta)
+    lstb
+    (if not (member (first lsta) lstb)
+      (cons(lsta) (union (rest lsta) lstb))
+        ) 
+    )
+  )
 
 (defn exit [] (System/exit 0))
 (defn quit [] (System/exit 0))
