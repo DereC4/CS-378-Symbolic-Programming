@@ -263,6 +263,8 @@
     (if (not (member (first lsta) lstb))
       (cons lsta (union (rest lsta) lstb))
       (union (rest lsta) lstb))))
+;; ok they said tail recursive but they said only two parameters admashdmjashdnj
+
 
 (defn exit [] (System/exit 0))
 (defn quit [] (System/exit 0))
