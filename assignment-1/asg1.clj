@@ -7,23 +7,27 @@
 ;; A function is tail recursive if it either
 ;; returns an answer directly, e.g return 0;
 ;; the answer is exactly the result of a recursive call, return myself( something);
-(defn sumtr [list answer]
-  (if (empty? list)
-    answer
-    (sumtr (rest list) (+ answer (first list)))))
+(defn sumtr
+  ([list] (sumtr list 0))  
+  ([list answer]           
+   (if (empty? list)
+     answer
+     (sumtr (rest list) (+ answer (first list))))))
 
 (defn sumr [list]
-  (reduce + 0 (list)))
+  (reduce + 0 list))
 
 (defn sumsq  [list]
   (if (empty? list)
     0
     (+ (square (first list)) (sumsq (rest list)))))
 
-(defn sumsqtr [list answer]
-  (if (empty? list)
-    answer
-    (sumsqtr (rest list) (+ answer (square (first (list)))))))
+(defn sumsqtr
+  ([list] (sumsqtr list 0))
+  ([list answer]
+   (if (empty? list)
+     answer
+     (sumsqtr (rest list) (+ answer (square (first list)))))))
 
 (defn sumsqmr [list]
   (reduce + 0 (map square list)))
@@ -39,7 +43,7 @@
   (if (empty? lsta)
     lstb
     (if (not (member (first lsta) lstb))
-      (cons lsta (union (rest lsta) lstb))
+      (cons (first lsta) (union (rest lsta) lstb))  
       (union (rest lsta) lstb))))
 ;; ok they said tail recursive but they said only two parameters admashdmjashdnj
 
@@ -54,10 +58,8 @@
 ;; map function does the first operator on the rest of the operands element wise
 ;; with lists it does it element wise, ignoring the rest
 (defn binomial [n]
-  (if (< n 0)
+  (if (<= n 0)  
     '(1)
-    ;; prev = binomial(n - 1)
-    ;; append new row starting with 1 
     (let [prev (binomial (- n 1))]
       (concat '(1) (map + prev (rest prev)) '(1)))))
 
