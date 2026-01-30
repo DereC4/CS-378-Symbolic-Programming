@@ -273,8 +273,17 @@
       (cons (first lsta) (set-difference (rest lsta) lstb)))))
 
 ;; Row n is built from row (n−1)
+;; map function does the first operator on the rest of the operands element wise
+;; with lists it does it element wise, ignoring the rest
 (defn binomial [n]
-  ())
+  (if (< n 0)
+    '(1)
+    ;; prev = binomial(n - 1)
+    ;; append new row starting with 1 
+    (let [prev (binomial (- n 1)]
+      (concat '(1) (map + prev (rest prev)) '(1)
+    )
+    )))
 
 (defn exit [] (System/exit 0))
 (defn quit [] (System/exit 0))
