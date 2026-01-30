@@ -272,5 +272,9 @@
       (set-difference (rest lsta) lstb)
       (cons (first lsta) (set-difference (rest lsta) lstb)))))
 
+;; Row n is built from row (n−1)
+(defn binomial [n]
+  ())
+
 (defn exit [] (System/exit 0))
 (defn quit [] (System/exit 0))
