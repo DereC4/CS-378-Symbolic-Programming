@@ -280,10 +280,19 @@
     '(1)
     ;; prev = binomial(n - 1)
     ;; append new row starting with 1 
-    (let [prev (binomial (- n 1)]
+    (let [prev (binomial (- n 1))]
       (concat '(1) (map + prev (rest prev)) '(1)
     )
     )))
+
+;; 
+(defn maxbt [tree]
+  (if (cons? tree)
+      (max (maxbt (first tree))
+           (maxbt (rest tree)))
+      (if (number? tree)
+          tree
+          -999999)))
 
 (defn exit [] (System/exit 0))
 (defn quit [] (System/exit 0))
