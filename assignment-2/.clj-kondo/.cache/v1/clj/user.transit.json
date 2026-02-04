@@ -1,1 +1,1 @@
-["^ ","~$findpath",["^ ","~:row",3,"~:col",1,"~:fixed-arities",["~#set",[2]],"~:name","^0","~:ns","~$user","~:top-ns",null,"~:type","~:fn"],"~:filename","C:\\Users\\Derek\\Documents\\GitHub\\cs-378\\assignment-2\\asg2.clj"]
+["^ ","~$findpath",["^ ","~:row",4,"~:col",1,"~:fixed-arities",["~#set",[2]],"~:name","^0","~:ns","~$user","~:top-ns",null,"~:arities",["^ ","~i2",["^ ","~:ret",["^4",["~:fn","~:list"]],"~:arglist-str","[item cave]"]],"~:type","^;"],"~:filename","C:\\Users\\Derek\\Documents\\GitHub\\cs-378\\assignment-2\\asg2.clj"]
