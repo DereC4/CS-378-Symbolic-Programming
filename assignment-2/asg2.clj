@@ -7,10 +7,15 @@
 ;; (findpath 'gold '(rocks gold (monster))) = (rest first)
 ;; return rest (ignore first item), and then grab first item of that RESTS
 (defn findpath [item cave]
-  (if (= item (first cave))
-    (first cave)
-
-    (findpath item (rest cave))))
+  (cond
+    ;; 
+    (= item cave)
+    '()
+    (seq? cave) 
+    (let [pathFirst (findpath item (first cave))]
+      (if (not (nil? pathFirst))
+        (cons 'first pathFirst)
+        )
 
 
 
