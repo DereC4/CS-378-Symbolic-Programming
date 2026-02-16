@@ -11,11 +11,7 @@
     ;; 
     (= item cave)
     '()
-    (seq? cave) 
-    (let [pathFirst (findpath item (first cave))]
-      (if (not (nil? pathFirst))
-        (cons 'first pathFirst)
-        )
+    (seq? cave) ))
 
 
 
