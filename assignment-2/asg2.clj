@@ -34,7 +34,9 @@
         (follow restInstructions (first cave))
         (follow restInstructions (rest cave))))))
 
-
+(defn corresp [item tree1 tree2]
+  (let [path (findpath item tree1)]
+     (follow path tree2)))
 
 
 
