@@ -37,6 +37,13 @@
 (defn corresp [item tree1 tree2]
   (let [path (findpath item tree1)]
      (follow path tree2)))
-
-
+;; (solve '(= x (- y z)) 'y)
+;; (solve '(= (- y x) z) 'y)   ; first try:  nil
+;; (solve '(= (+ x z) y) 'y)   ; second try: succeeds
+;; =>  (= y (+ x z))
+;; ?????????
+;;  x = y - z 
+;; returns y = x + z y on LHS
+(defn solve [e v]
+  ())
 
