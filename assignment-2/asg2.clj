@@ -1,3 +1,5 @@
+(load-file "cs378.clj")
+
 ;; this is nested lists (cave)
 ;; at each position we can go first (current) or rest (the remaining)
 ;; it is rest first because we return the symbol
@@ -8,10 +10,29 @@
 ;; return rest (ignore first item), and then grab first item of that RESTS
 (defn findpath [item cave]
   (cond
-    ;; 
     (= item cave)
     '()
-    (seq? cave) ))
+    (cons? cave)
+    (let [pathFirst (findpath item (first cave))]
+      (if (not (nil? pathFirst))
+        ;; If the item was found in the 'first' branch
+        (cons 'first pathFirst)
+        ;; try the rest
+        (let [pathRest (findpath item (rest cave))]
+          (if (not (nil? pathRest))
+            (cons 'rest pathRest)
+            nil))))
+    :else nil))
+
+;; read the instructions from start to finish
+(defn follow [path cave]
+  (if (empty? path)
+    cave
+    (let [firstInstruction (first path)
+          restInstructions (rest path)]
+      (if (= firstInstruction 'first)
+        (follow restInstructions (first cave))
+        (follow restInstructions (rest cave))))))
 
 
 
