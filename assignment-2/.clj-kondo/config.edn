@@ -1,0 +1,14 @@
+{:lint-as {user/cons? clojure.core/and}
+ :linters {:unresolved-symbol {:exclude [cons?
+                                         consb?
+                                         varp
+                                         assocl
+                                         equal
+                                         null?
+                                         match
+                                         matchb
+                                         subst
+                                         sublis
+                                         copy-tree
+                                         lhs
+                                         rhs]}}}

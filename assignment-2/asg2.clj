@@ -45,5 +45,14 @@
 ;;  x = y - z 
 ;; returns y = x + z y on LHS
 (defn solve [e v]
-  ())
+  (cond
+    (= (lhs e) v)
+    e
+    ;; case - variable to isolate is on the RHS so swap
+    (= (rhs e) v)
+    (list '= (rhs e) (lhs e))
+    (not (cons? (rhs e)))
+    nil
+    
+    ))
 
