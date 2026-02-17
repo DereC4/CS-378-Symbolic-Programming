@@ -36,7 +36,7 @@
 
 (defn corresp [item tree1 tree2]
   (let [path (findpath item tree1)]
-     (follow path tree2)))
+    (follow path tree2)))
 ;; (solve '(= x (- y z)) 'y)
 ;; (solve '(= (- y x) z) 'y)   ; first try:  nil
 ;; (solve '(= (+ x z) y) 'y)   ; second try: succeeds
@@ -73,23 +73,22 @@
             (solve (list '= (list '/ (lhs e) L) R) v))
         ;; to isolate y divide both sides by z
         ;; to isolate z divideb oth by y
-        (= o '/) 
+        (= o '/)
         (or (solve (list '= (list '* (lhs e) R) L) v)
             (solve (list '= (list '/ L (lhs e)) R) v))
-        (= o 'sqrt) 
-        (solve (list '= (list 'expt (lhs e) 2) L) v) 
+        (= o 'sqrt)
+        (solve (list '= (list 'expt (lhs e) 2) L) v)
         ;; (x = sqrt (y))
         ;; to solve for y, we square both sides
         (= o 'exp)
         (solve (list '= (list 'log (lhs e)) L) v)
         ;; x = e ^ y
         ;; y = loge(x)
-        (= o 'log) 
+        (= o 'log)
         ;; x = loge (y)
         ;; y = e^x
-        (solve (list '= (list 'exp (lhs e)) L) v)
-        ))))
-        ;; (= o ')
-        
+        (solve (list '= (list 'exp (lhs e)) L) v)))))
+;; (= o ')
+
 
 
