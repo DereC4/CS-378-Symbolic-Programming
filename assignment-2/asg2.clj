@@ -92,3 +92,20 @@
 
 
 
+;; part 3 need to
+;; take in list of equations, a variable to solve for and known vals
+;; find an equation that uses the known vars + desired we r solving for
+;; solves the equation ^ for the variable
+;; gets a numeric answer by substituting
+(defn vars-in [expr]
+  (cond
+    (symbol? expr) 
+    (list expr)
+    (cons? expr) 
+    (distinct (apply concat (map vars-in expr)))
+    :else '()))
+
+(defn right-equation? [equation var values]
+  (let [needed-vars (cons var (map first values))
+        equation-vars (vars-in equation)]
+    (set= needed-vars equation-vars)))

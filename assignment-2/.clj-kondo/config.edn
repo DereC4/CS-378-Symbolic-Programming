@@ -12,4 +12,5 @@
                                          copy-tree
                                          lhs
                                          rhs
-                                         op]}}}
+                                         op
+                                         set=]}}}
