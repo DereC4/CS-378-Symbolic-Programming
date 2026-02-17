@@ -105,7 +105,18 @@
     (distinct (apply concat (map vars-in expr)))
     :else '()))
 
+;; function will check if  two sets of variables are equal
 (defn right-equation? [equation var values]
   (let [needed-vars (cons var (map first values))
         equation-vars (vars-in equation)]
     (set= needed-vars equation-vars)))
+
+(defn eval-expr [expr values]
+  (cond
+    (number? expr) expr
+    (symbol? expr) (rhs (assocl expr values))
+    (cons? expr)
+    (let [op (first expr)
+          args (map #(eval-expr % values) (rest expr))]
+      (apply (resolve op) args))
+    :else expr))
