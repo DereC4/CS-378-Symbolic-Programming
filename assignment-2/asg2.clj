@@ -53,6 +53,30 @@
     (list '= (rhs e) (lhs e))
     (not (cons? (rhs e)))
     nil
-    
-    ))
+    :else
+    (let [r (rhs e)
+          o (op r)
+          L (lhs r)
+          R (rhs r)]
+      (cond
+        ;; check each operator
+        (= o '+)
+        (or (solve (list '= (list '- (lhs e) R) L) v)
+            (solve (list '= (list '- (lhs e) L) R) v))
+        (= o '-)
+        (if (nil? R)
+          (solve (list '= (list '- (lhs e)) L) v)
+          (or (solve (list '= (list '+ (lhs e) R) L) v)
+              (solve (list '= (list '- L (lhs e)) R) v)))
+        (= o '*)
+        (= o '/)
+        (= o 'sqrt) 
+        (solve (list '= (list 'expt (lhs e) 2) L) v) 
+        ;; (x = sqrt (y))
+        ;; to solve for y, we square both sides
+        (= o 'exp)
+        (= o 'log)
+        ;; (= o ')
+        )))
+)
 
