@@ -69,14 +69,20 @@
           (or (solve (list '= (list '+ (lhs e) R) L) v)
               (solve (list '= (list '- L (lhs e)) R) v)))
         (= o '*)
-        (= o '/)
+        (or (solve (list '= (list '/ (lhs e) R) L) v)
+            (solve (list '= (list '/ (lhs e) L) R) v))
+        ;; to isolate y divide both sides by z
+        ;; to isolate z divideb oth by y
+        (= o '/) 
+        (or (solve (list '= (list '* (lhs e) R) L) v)
+            (solve (list '= (list '/ L (lhs e)) R) v))
         (= o 'sqrt) 
         (solve (list '= (list 'expt (lhs e) 2) L) v) 
         ;; (x = sqrt (y))
         ;; to solve for y, we square both sides
         (= o 'exp)
-        (= o 'log)
+        (= o 'log)))))
         ;; (= o ')
-        )))
-)
+        
+
 
