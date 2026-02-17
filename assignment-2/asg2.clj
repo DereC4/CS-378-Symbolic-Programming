@@ -81,7 +81,14 @@
         ;; (x = sqrt (y))
         ;; to solve for y, we square both sides
         (= o 'exp)
-        (= o 'log)))))
+        (solve (list '= (list 'log (lhs e)) L) v)
+        ;; x = e ^ y
+        ;; y = loge(x)
+        (= o 'log) 
+        ;; x = loge (y)
+        ;; y = e^x
+        (solve (list '= (list 'exp (lhs e)) L) v)
+        ))))
         ;; (= o ')
         
 
