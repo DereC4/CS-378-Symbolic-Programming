@@ -1,6 +1,13 @@
+(load-file "cs378.clj")
+
 ;; this is nested lists (cave)
 ;; at each position we can go first (current) or rest (the remaining)
-
+;; it is rest first because we return the symbol
+;; (findpath 'a 'b)     = nil
+;; (findpath 'a 'a)     = ()
+;; (findpath 'a '(a))   = (first)
+;; (findpath 'gold '(rocks gold (monster))) = (rest first)
+;; return rest (ignore first item), and then grab first item of that RESTS
 (defn findpath [item cave]
   (cond
     (= item cave)
@@ -8,10 +15,80 @@
     (cons? cave)
     (let [pathFirst (findpath item (first cave))]
       (if (not (nil? pathFirst))
-        (cons 'first pathFirst)) 
-      ;; if item is in the FIRST branch
-      (let [pathRest (findpath item (rest cave))]
-        (if (not (nil? pathRest))
-          (cons 'rest pathRest)
-          nil)))) 
-  )
+        ;; If the item was found in the 'first' branch
+        (cons 'first pathFirst)
+        ;; try the rest
+        (let [pathRest (findpath item (rest cave))]
+          (if (not (nil? pathRest))
+            (cons 'rest pathRest)
+            nil))))
+    :else nil))
+
+;; read the instructions from start to finish
+(defn follow [path cave]
+  (if (empty? path)
+    cave
+    (let [firstInstruction (first path)
+          restInstructions (rest path)]
+      (if (= firstInstruction 'first)
+        (follow restInstructions (first cave))
+        (follow restInstructions (rest cave))))))
+
+(defn corresp [item tree1 tree2]
+  (let [path (findpath item tree1)]
+    (follow path tree2)))
+;; (solve '(= x (- y z)) 'y)
+;; (solve '(= (- y x) z) 'y)   ; first try:  nil
+;; (solve '(= (+ x z) y) 'y)   ; second try: succeeds
+;; =>  (= y (+ x z))
+;; ?????????
+;;  x = y - z 
+;; returns y = x + z y on LHS
+(defn solve [e v]
+  (cond
+    (= (lhs e) v)
+    e
+    ;; case - variable to isolate is on the RHS so swap
+    (= (rhs e) v)
+    (list '= (rhs e) (lhs e))
+    (not (cons? (rhs e)))
+    nil
+    :else
+    (let [r (rhs e)
+          o (op r)
+          L (lhs r)
+          R (rhs r)]
+      (cond
+        ;; check each operator
+        (= o '+)
+        (or (solve (list '= (list '- (lhs e) R) L) v)
+            (solve (list '= (list '- (lhs e) L) R) v))
+        (= o '-)
+        (if (nil? R)
+          (solve (list '= (list '- (lhs e)) L) v)
+          (or (solve (list '= (list '+ (lhs e) R) L) v)
+              (solve (list '= (list '- L (lhs e)) R) v)))
+        (= o '*)
+        (or (solve (list '= (list '/ (lhs e) R) L) v)
+            (solve (list '= (list '/ (lhs e) L) R) v))
+        ;; to isolate y divide both sides by z
+        ;; to isolate z divideb oth by y
+        (= o '/)
+        (or (solve (list '= (list '* (lhs e) R) L) v)
+            (solve (list '= (list '/ L (lhs e)) R) v))
+        (= o 'sqrt)
+        (solve (list '= (list 'expt (lhs e) 2) L) v)
+        ;; (x = sqrt (y))
+        ;; to solve for y, we square both sides
+        (= o 'exp)
+        (solve (list '= (list 'log (lhs e)) L) v)
+        ;; x = e ^ y
+        ;; y = loge(x)
+        (= o 'log)
+        ;; x = loge (y)
+        ;; y = e^x
+        (solve (list '= (list 'exp (lhs e)) L) v)))))
+;; (= o ')
+
+
+
