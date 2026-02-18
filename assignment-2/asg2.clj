@@ -12,6 +12,7 @@
   (cond
     (= item cave)
     '()
+    ;; is the current cave item a list?
     (cons? cave)
     (let [pathFirst (findpath item (first cave))]
       (if (not (nil? pathFirst))
@@ -84,6 +85,8 @@
         (solve (list '= (list 'log (lhs e)) L) v)
         ;; x = e ^ y
         ;; y = loge(x)
+        (= o 'expt)
+        (solve (list '= (list 'sqrt (lhs e)) L) v)
         (= o 'log)
         ;; x = loge (y)
         ;; y = e^x
@@ -120,3 +123,16 @@
           args (map #(eval-expr % values) (rest expr))]
       (apply (resolve op) args))
     :else expr))
+
+(defn solveit [equations var values]
+  (if (empty? equations)
+    nil
+    (let [equation (first equations)]
+      (if (right-equation? equation var values)
+        ;; Found the right equation 
+        (let [solved (solve equation var)]
+          (if solved
+            (eval-expr (rhs solved) values)
+            (solveit (rest equations) var values)))
+        ;; Try next equation
+        (solveit (rest equations) var values)))))

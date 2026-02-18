@@ -9,7 +9,7 @@
 ;;; You can also use the test cases individually from the keyboard
 ;;; during development and debugging.
 
-; (load-file "asg2.clj")
+(load-file "asg2.clj")
 
 (def cave '(rocks gold (monster)))
 
