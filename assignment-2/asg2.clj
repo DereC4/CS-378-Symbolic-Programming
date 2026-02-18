@@ -143,6 +143,6 @@
         ;; Try next equation
         (solveit (rest equations) var values)))))
 
-(solve '(= s (* 0.5 (* a (expt t 2)))) 's)  
-(solve '(= s (* 0.5 (* a (expt t 2)))) 'a)  
-(solve '(= s (* 0.5 (* a (expt t 2)))) 't)
+(println (solve '(= s (* 0.5 (* a (expt t 2)))) 's))
+(println (solve '(= s (* 0.5 (* a (expt t 2)))) 'a))
+(println (solve '(= s (* 0.5 (* a (expt t 2)))) 't))
