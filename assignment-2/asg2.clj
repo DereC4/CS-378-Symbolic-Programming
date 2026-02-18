@@ -100,18 +100,22 @@
 ;; find an equation that uses the known vars + desired we r solving for
 ;; solves the equation ^ for the variable
 ;; gets a numeric answer by substituting
-(defn vars-in [expr]
+
+(defn vars [expr]
   (cond
-    (symbol? expr) 
-    (list expr)
-    (cons? expr) 
-    (distinct (apply concat (map vars-in expr)))
+    (number? expr) '()
+    (symbol? expr)
+    (if (member expr '(+ - * / sqrt exp log expt =))
+      '()
+      (list expr))
+    (cons? expr)
+    (distinct (apply concat (map vars expr)))
     :else '()))
 
 ;; function will check if  two sets of variables are equal
 (defn right-equation? [equation var values]
   (let [needed-vars (cons var (map first values))
-        equation-vars (vars-in equation)]
+        equation-vars (vars equation)]
     (set= needed-vars equation-vars)))
 
 (defn eval-expr [expr values]

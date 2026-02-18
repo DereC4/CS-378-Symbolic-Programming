@@ -13,4 +13,5 @@
                                          lhs
                                          rhs
                                          op
-                                         set=]}}}
+                                         set=
+                                         member]}}}
