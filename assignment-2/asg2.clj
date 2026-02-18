@@ -118,13 +118,15 @@
         equation-vars (vars equation)]
     (set= needed-vars equation-vars)))
 
-(defn eval-expr [expr values]
+(defn myevalb [expr values]
   (cond
-    (number? expr) expr
-    (symbol? expr) (rhs (assocl expr values))
+    (number? expr)
+    expr
+    (symbol? expr)
+    (rhs (assocl expr values))
     (cons? expr)
     (let [op (first expr)
-          args (map #(eval-expr % values) (rest expr))]
+          args (map #(myevalb % values) (rest expr))]
       (apply (resolve op) args))
     :else expr))
 
@@ -136,7 +138,7 @@
         ;; Found the right equation 
         (let [solved (solve equation var)]
           (if solved
-            (eval-expr (rhs solved) values)
+            (myevalb (rhs solved) values)
             (solveit (rest equations) var values)))
         ;; Try next equation
         (solveit (rest equations) var values)))))
