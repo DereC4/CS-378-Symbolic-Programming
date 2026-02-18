@@ -142,3 +142,7 @@
             (solveit (rest equations) var values)))
         ;; Try next equation
         (solveit (rest equations) var values)))))
+
+(solve '(= s (* 0.5 (* a (expt t 2)))) 's)  
+(solve '(= s (* 0.5 (* a (expt t 2)))) 'a)  
+(solve '(= s (* 0.5 (* a (expt t 2)))) 't)
