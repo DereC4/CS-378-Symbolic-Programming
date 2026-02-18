@@ -146,3 +146,7 @@
 (println (solve '(= s (* 0.5 (* a (expt t 2)))) 's))
 (println (solve '(= s (* 0.5 (* a (expt t 2)))) 'a))
 (println (solve '(= s (* 0.5 (* a (expt t 2)))) 't))
+(println (findpath 'a 'b))
+(println (findpath 'a 'a))
+(println (findpath 'a '(a)))
+(println (findpath 'gold '(rocks gold (monster))))
