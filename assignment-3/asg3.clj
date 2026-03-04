@@ -90,6 +90,8 @@
           (solveqnsc new-codelist equations new-knowns var))
         codelist))))
 
+;; gfo backwards one by one and if left sid neede, keep and add all right side vars to needed 
+;; if left side not needed, skip
 (defn filtercode [codelist needed]
   (if (empty? codelist)
     '()
