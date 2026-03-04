@@ -3,8 +3,10 @@
 
 (defn vars [expr]
   (cond
-    (symbol? expr) (list expr)
-    (cons? expr) (reduce concat (map vars (rest expr)))
+    (symbol? expr) 
+    (list expr)
+    (cons? expr) 
+    (reduce concat (map vars (rest expr)))
     :else '()))
 
 (defn unknowns [expr vals]
@@ -26,26 +28,40 @@
 ; this does calculate the value of an expression using known values
 (defn myevalb [expr vals]
   (cond
-    (number? expr) expr
-    (symbol? expr) (let [binding (assocl expr vals)]
+    (number? expr) 
+    expr
+    (symbol? expr) 
+    (let [binding (assocl expr vals)]
                      (if binding
                        (second binding)
                        expr))
-    (cons? expr) (let [op-fn (first expr)
+    (cons? expr) 
+    (let [op-fn (first expr)
                        args (map (fn [arg] (myevalb arg vals)) (rest expr))]
                    (cond
-                     (= op-fn '+) (apply + args)
-                     (= op-fn '-) (apply - args)
-                     (= op-fn '*) (apply * args)
-                     (= op-fn '/) (apply / args)
-                     (= op-fn 'expt) (apply expt args)
-                     (= op-fn 'sqrt) (apply sqrt args)
-                     (= op-fn 'exp) (apply exp args)
-                     (= op-fn 'log) (apply log args)
+                     (= op-fn '+) 
+                     (apply + args)
+                     (= op-fn '-) 
+                     (apply - args)
+                     (= op-fn '*) 
+                     (apply * args)
+                     (= op-fn '/) 
+                     (apply / args)
+                     (= op-fn 'expt) 
+                     (apply expt args)
+                     (= op-fn 'sqrt) 
+                     (apply sqrt args)
+                     (= op-fn 'exp) 
+                     (apply exp args)
+                     (= op-fn 'log) 
+                     (apply log args)
                      :else expr))
     :else expr))
-
-; this does solve multiple equations to find the value of a variable
+;; 
+;; check if var has a value already
+;; find a solvable equation
+;; solve that equation
+;; given multiple equations solve for a target variable
 (defn solveqns [eqns vals v]
   (if (assocl v vals)
     (second (assocl v vals))
@@ -59,12 +75,36 @@
           (solveqns eqns new-vals v))
         nil))))
 
+;; given list of eq, list of vars, and desired var (singular) if var is among knowsn return codelist
+;; else looks for equation that  involves one unknown solve for that cons
+(defn solveqnsc [codelist equations knowns var]
+  (if (member var knowns)
+    codelist
+    (let [solvable (find-solvable equations knowns)]
+      (if solvable
+        (let [unknowns-list (unknowns (rhs solvable) knowns)
+              unknown-var (first unknowns-list)
+              solved (solve solvable unknown-var)
+              new-codelist (cons solved codelist)
+              new-knowns (cons unknown-var knowns)]
+          (solveqnsc new-codelist equations new-knowns var))
+        codelist))))
 
-(defn solveqns [eqns vals v])
-
-(defn solveqnsc [codelist equations knowns var])
-
-(defn filtercode [codelist needed])
+(defn filtercode [codelist needed]
+  (if (empty? codelist)
+    '()
+    (let [eqn (first codelist)
+          eqn-lhs (lhs eqn)]
+      (if (member eqn-lhs needed)
+        (let [rhs-vars (vars (rhs eqn))
+              new-needed (reduce (fn [acc v]
+                                   (if (member v acc)
+                                     acc
+                                     (cons v acc)))
+                                 needed
+                                 rhs-vars)]
+          (cons eqn (filtercode (rest codelist) new-needed)))
+        (filtercode (rest codelist) needed)))))
 
 (defn solvecode [name equations inputs var])
 
