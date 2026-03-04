@@ -117,34 +117,34 @@
   (let [needed-vars (cons var (map first values))
         equation-vars (vars equation)]
     (set= needed-vars equation-vars)))
-
-(defn myevalb [expr values]
-  (cond
-    (number? expr)
-    expr
-    (symbol? expr)
-    (let [binding (assocl expr values)]
-      (if binding
-        (second binding)
-        expr))  ; had to fix this wtf
-    (cons? expr)
-    (let [op (first expr)
-          args (map #(myevalb % values) (rest expr))]
-      (apply (resolve op) args))
-    :else expr))
-
-(defn solveit [equations var values]
-  (if (empty? equations)
-    nil
-    (let [equation (first equations)]
-      (if (right-equation? equation var values)
-        ;; Found the right equation 
-        (let [solved (solve equation var)]
-          (if solved
-            (myevalb (rhs solved) values)
-            (solveit (rest equations) var values)))
-        ;; Try next equation
-        (solveit (rest equations) var values)))))
+;; 
+;; (defn myevalb [expr values]
+;;   (cond
+;;     (number? expr)
+;;     expr
+;;     (symbol? expr)
+;;     (let [binding (assocl expr values)]
+;;       (if binding
+;;         (second binding)
+;;         expr))  ; had to fix this wtf
+;;     (cons? expr)
+;;     (let [op (first expr)
+;;           args (map #(myevalb % values) (rest expr))]
+;;       (apply (resolve op) args))
+;;     :else expr))
+;; ;; 
+;; (defn solveit [equations var values]
+;;   (if (empty? equations)
+;;     nil
+;;     (let [equation (first equations)]
+;;       (if (right-equation? equation var values)
+;;         ;; Found the right equation 
+;;         (let [solved (solve equation var)]
+;;           (if solved
+;;             (myevalb (rhs solved) values)
+;;             (solveit (rest equations) var values)))
+;;         ;; Try next equation
+;;         (solveit (rest equations) var values)))))
 
 (println (solve '(= s (* 0.5 (* a (expt t 2)))) 's))
 (println (solve '(= s (* 0.5 (* a (expt t 2)))) 'a))
