@@ -76,20 +76,32 @@
          (solveqns eqns (cons (list uvar new-val) vals) v))
        nil))))
 
+(defn known? [v knowns] (some #(= v %) knowns))
+
+(defn eqn-unknowns-knowns [eqn knowns]
+  (let [all (set (concat (vars (lhs eqn)) (vars (rhs eqn))))]
+    (filter (fn [v] (not (known? v knowns))) all)))
+
+(defn find-solvable-knowns [equations knowns]
+  (some (fn [eqn]
+          (let [u (eqn-unknowns-knowns eqn knowns)]
+            (when (= 1 (count u))
+              [eqn (first u)])))
+        equations))
+
 ;; given list of eq, list of vars, and desired var (singular) if var is among knowsn return codelist
 ;; else looks for equation that  involves one unknown solve for that cons
 (defn solveqnsc [codelist equations knowns var]
-  (if (member var knowns)
+  (if (known? var knowns)
     codelist
-    (let [solvable (find-solvable equations knowns)]
-      (if solvable
-        (let [unknowns-list (unknowns (rhs solvable) knowns)
-              unknown-var (first unknowns-list)
-              solved (solve solvable unknown-var)
-              new-codelist (cons solved codelist)
-              new-knowns (cons unknown-var knowns)]
-          (solveqnsc new-codelist equations new-knowns var))
-        codelist))))
+    (let [hit (find-solvable-knowns equations knowns)]
+      (when hit
+        (let [[eqn uvar] hit
+              solved     (solve eqn uvar)]
+          (solveqnsc (cons solved codelist)
+                     equations
+                     (cons uvar knowns)
+                     var))))))
 
 ;; gfo backwards one by one and if left sid neede, keep and add all right side vars to needed 
 ;; if left side not needed, skip
