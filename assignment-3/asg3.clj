@@ -19,12 +19,6 @@
   (let [all-vars (vars expr)]
     (filter (fn [v] (not (member v knowns))) all-vars)))
 
-(defn count-unknowns [eqn vals]
-  (count (set (unknowns (rhs eqn) vals))))
-
-(defn count-unknowns-sym [eqn knowns]
-  (count (set (unknowns-sym (rhs eqn) knowns))))
-
 (defn eqn-unknowns [eqn vals]
   (let [all (set (concat (vars (lhs eqn)) (vars (rhs eqn))))]
     (filter (fn [v] (not (assocl v vals))) all)))
