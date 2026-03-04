@@ -123,7 +123,10 @@
     (number? expr)
     expr
     (symbol? expr)
-    (rhs (assocl expr values))
+    (let [binding (assocl expr values)]
+      (if binding
+        (second binding)
+        expr))  ; had to fix this wtf
     (cons? expr)
     (let [op (first expr)
           args (map #(myevalb % values) (rest expr))]

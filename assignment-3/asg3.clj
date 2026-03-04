@@ -1,5 +1,6 @@
 (load-file "cs378.clj")
 (load-file "formulas.clj")
+(load-file "asg2.clj")
 
 (defn vars [expr]
   (cond
