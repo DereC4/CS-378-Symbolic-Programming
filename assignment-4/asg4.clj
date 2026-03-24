@@ -1,6 +1,5 @@
 (load-file "cs378.clj")
 (load-file "patm.clj")
-(load-file "test4.clj")
 
 (def binaryfn
   '(defn ?function [tree]
