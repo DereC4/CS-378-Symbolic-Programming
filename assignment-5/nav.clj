@@ -33,6 +33,7 @@
 ; (test1  '(10 10) (list 30 (/ Math/PI 6)))     ; =  16.74469341998643
 (def nav1 '(((xy-data (a)))
             ((rth-data (b)))))
+; test1 function computes distance bwteen xy and r theta
 
 ; 2: move from point c by amount d to arrive at f.
 ; what is the distance from e to f?
