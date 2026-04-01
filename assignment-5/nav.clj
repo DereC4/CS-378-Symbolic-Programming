@@ -95,17 +95,19 @@
 ; w = range and bearing for first leg to point z
 ; x = distance-direction for second leg to point zz
 ; y = destination city
-(def nav7 '(
-;  add clauses for inputs v w x y and program
-            ))
+(def nav7 '(((city (v)))
+            ((rb-data (w)))
+            ((dd-data (x)))
+            ((city (y)))
+            ((movefrom (v) (w) (z)))
+            ((movefrom (z) (x) (zz)))))
 ; (fnfor 'test7 '(v w x y) '(range-bearing (zz) (y) b) nav7 navr)
 ; (test7 'austin '(80000 20) '(100000 nw) 'dallas)
 ;   = (186156.121384753 45.331381413000365)
 
 ; 8: range and bearing from one city to another city
-(def nav8 '(
-;  add clauses for inputs v y and program
-            ))
+(def nav8 '(((city (v)))
+            ((city (y)))))
 ; (fnfor 'test8 '(v y) '(range-bearing (v) (y) b) nav8 navr)
 ; range/bearing from city v to city y
 
