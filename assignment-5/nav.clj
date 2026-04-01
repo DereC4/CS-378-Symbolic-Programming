@@ -58,15 +58,20 @@
 ; (test3 '(4 3) (list 5 (/ Math/PI 6)) '(5 30) '(6 8))    ; = 5.165219445900749
 
 ; 4: distance between cities m and n
-(def nav4 '(
-;  add clauses for inputs (m) and (n)
-            ))
+(def nav4 '(((city (m)))
+            ((city (n))))
+  )
 ; (fnfor 'test4 '(m n) '(distance (m) (n) d) nav4 navr)  ; distance m to n
 ; (test4 'austin 'dallas)    ; = 290726.27195112396
+;#'user/nav8
+;; user=> (fnfor 'test4 '(m n) '(distance (m) (n) d) nav4 navr)
+;; (defn test4 [m n] (euclidist (ll2utm (city2ll m)) (ll2utm (city2ll n))))
+;; user=> (test4 'austin 'dallas)
+;; 290726.27195112396
 
 ; 5: distance between a range-bearing point p and a distance-direction point q.
-(def nav5 '(
-;  add clauses for inputs (p) and (q)
+(def nav5 '(((rb-data (p)))
+            ((dd-data (q)))
             ))
 ; (fnfor 'test5 '(p q) '(distance (p) (q) d) nav5 navr)  ; distance m to n
 ; (test5 '(10 60) '(12 ne))   ;  = 3.4896707137814036 (checked)
@@ -74,8 +79,10 @@
 ; 6: A trip starts at a city r and travels a specified distance-direction s,
 ; arriving at the point t.
 ; Find the bearing from the resulting position t to another city, u.
-(def nav6 '(
-;  add clauses for inputs r s u and point t
+(def nav6 '(((city (r)))
+            ((dd-data (s)))
+            ((city (u)))
+            ((movefrom (r) (s) (t)))
             ))
 ; (fnfor 'test6 '(r s u) '(bearing (t) (u) b) nav6 navr)  ; bearing from t to u
 ; (test6 'austin '(70000 w) 'san-antonio)   ; = 179.1213003823762
