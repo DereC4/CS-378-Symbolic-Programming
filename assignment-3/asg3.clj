@@ -1,7 +1,6 @@
 (load-file "cs378.clj")  
 (load-file "formulas.clj")
 (load-file "asg2.clj")
-(load-file "test3b.clj")
 
 (defn vars [expr]
   (cond
@@ -172,3 +171,6 @@
         returnline (str "    return " var ";")
         closebrace "  }"]
     (cons header (append body (list returnline closebrace)))))
+
+
+;; (load-file "test3b.clj")
