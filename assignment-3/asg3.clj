@@ -1,6 +1,5 @@
 (load-file "cs378.clj")
 (load-file "formulas.clj")
-(load-file "test3b.clj")
 
 ; i moved it here
 (defn solve [e v]
@@ -177,21 +176,21 @@
         (= op 'sqrt)
         (str "Math.sqrt(" (tojava (second expr)) ")")
         (= op 'expt)
-        (str "Math.pow(" (tojava (second expr)) ", " (tojava (third expr)) ")")
+        (str "Math.pow(" (tojava (second expr)) ", " (tojava (nth expr 2)) ")")
         (= op 'exp)
         (str "Math.exp(" (tojava (second expr)) ")")
         (= op 'log)
         (str "Math.log(" (tojava (second expr)) ")")
         (= op '+)
-        (str (tojava (second expr)) " + " (tojava (third expr)))
+        (str "(" (tojava (second expr)) " + " (tojava (nth expr 2)) ")")
         (= op '-)
-        (if (nil? (third expr))
-          (str "-" (tojava (second expr)))
-          (str (tojava (second expr)) " - " (tojava (third expr))))
+        (if (nil? (nth expr 2 nil))
+          (str "(-" (tojava (second expr)) ")")
+          (str "(" (tojava (second expr)) " - " (tojava (nth expr 2)) ")"))
         (= op '*)
-        (str (tojava (second expr)) " * " (tojava (third expr)))
+        (str "(" (tojava (second expr)) " * " (tojava (nth expr 2)) ")")
         (= op '/)
-        (str (tojava (second expr)) " / " (tojava (third expr)))
+        (str "(" (tojava (second expr)) " / " (tojava (nth expr 2)) ")")
         :else
         (str expr)))
     :else
@@ -208,4 +207,4 @@
         body (map eqntocode reversed)
         returnline (str "    return " var ";")
         closebrace "  }"]
-    (cons header (append body (list returnline closebrace)))))
+      (cons header (concat body (list returnline closebrace)))))

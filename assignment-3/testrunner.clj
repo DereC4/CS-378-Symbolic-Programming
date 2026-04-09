@@ -1,3 +1,5 @@
+(declare solveqnsc filtercode solvecode)
+
 (load-file "asg3.clj")
 (load-file "test3.clj")
 
