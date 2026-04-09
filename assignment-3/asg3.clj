@@ -1,4 +1,4 @@
-(load-file "cs378.clj")  
+(load-file "cs378.clj")
 (load-file "formulas.clj")
 (load-file "test3b.clj")
 
@@ -42,9 +42,9 @@
 
 (defn vars [expr]
   (cond
-    (symbol? expr) 
+    (symbol? expr)
     (list expr)
-    (cons? expr) 
+    (cons? expr)
     (reduce concat (map vars (rest expr)))
     :else '()))
 
@@ -62,13 +62,13 @@
 
 (defn find-solvable [eqns vals]
   (cond
-   (empty? eqns) nil
-   :else
-   (let [eqn (first eqns)
-         u   (eqn-unknowns eqn vals)]
-     (if (= 1 (count u))
-       (list eqn (first u)); return both the equation and the unknown var
-       (find-solvable (rest eqns) vals)))))
+    (empty? eqns) nil
+    :else
+    (let [eqn (first eqns)
+          u   (eqn-unknowns eqn vals)]
+      (if (= 1 (count u))
+        (list eqn (first u)); return both the equation and the unknown var
+        (find-solvable (rest eqns) vals)))))
 
 ; this does calculate the value of an expression using known values
 (defn myevalb [expr vals]
@@ -94,7 +94,7 @@
           (= op-fn 'exp) (apply exp args)
           (= op-fn 'log) (apply log args)
           :else expr)
-        expr)) 
+        expr))
     :else expr))
 
 ;; check if var has a value already
@@ -103,15 +103,15 @@
 ;; given multiple equations solve for a target variable
 (defn solveqns [eqns vals v]
   (if (assocl v vals)
-   (second (assocl v vals))
-   (let [hit (find-solvable eqns vals)]
-     (if hit
-       (let [eqn      (first hit)
-             uvar     (second hit)
-             solved   (solve eqn uvar)                 ; solved to (= uvar <expr>)
-             new-val  (myevalb (rhs solved) vals)]
-         (solveqns eqns (cons (list uvar new-val) vals) v))
-       nil))))
+    (second (assocl v vals))
+    (let [hit (find-solvable eqns vals)]
+      (if hit
+        (let [eqn      (first hit)
+              uvar     (second hit)
+              solved   (solve eqn uvar)                 ; solved to (= uvar <expr>)
+              new-val  (myevalb (rhs solved) vals)]
+          (solveqns eqns (cons (list uvar new-val) vals) v))
+        nil))))
 
 (defn known? [v knowns] (some #(= v %) knowns))
 
