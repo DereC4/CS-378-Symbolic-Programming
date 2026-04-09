@@ -1,7 +1,44 @@
 (load-file "cs378.clj")  
 (load-file "formulas.clj")
-(load-file "asg2.clj")
 (load-file "test3b.clj")
+
+; i moved it here
+(defn solve [e v]
+  (cond
+    (= (lhs e) v)
+    e
+    (= (rhs e) v)
+    (list '= (rhs e) (lhs e))
+    (not (cons? (rhs e)))
+    nil
+    :else
+    (let [r (rhs e)
+          o (op r)
+          L (lhs r)
+          R (rhs r)]
+      (cond
+        (= o '+)
+        (or (solve (list '= (list '- (lhs e) R) L) v)
+            (solve (list '= (list '- (lhs e) L) R) v))
+        (= o '-)
+        (if (nil? R)
+          (solve (list '= (list '- (lhs e)) L) v)
+          (or (solve (list '= (list '+ (lhs e) R) L) v)
+              (solve (list '= (list '- L (lhs e)) R) v)))
+        (= o '*)
+        (or (solve (list '= (list '/ (lhs e) R) L) v)
+            (solve (list '= (list '/ (lhs e) L) R) v))
+        (= o '/)
+        (or (solve (list '= (list '* (lhs e) R) L) v)
+            (solve (list '= (list '/ L (lhs e)) R) v))
+        (= o 'sqrt)
+        (solve (list '= (list 'expt (lhs e) 2) L) v)
+        (= o 'exp)
+        (solve (list '= (list 'log (lhs e)) L) v)
+        (= o 'expt)
+        (solve (list '= (list 'sqrt (lhs e)) L) v)
+        (= o 'log)
+        (solve (list '= (list 'exp (lhs e)) L) v)))))
 
 (defn vars [expr]
   (cond
