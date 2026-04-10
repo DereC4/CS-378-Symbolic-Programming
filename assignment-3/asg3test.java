@@ -7,6 +7,28 @@ final class asg3test
 
 // insert your generated code here
 
+  public static double battery(double current, double internal_resistance, double voltage) {
+    double loss_voltage = (internal_resistance * current);
+    double terminal_voltage = (voltage - loss_voltage);
+    return terminal_voltage;
+  }
+  public static double angmom(double radius, double mass, double velocity) {
+    double moment_of_inertia = (mass * Math.pow(radius, 2));
+    double omega = (velocity / radius);
+    double angular_momentum = (omega * moment_of_inertia);
+    return angular_momentum;
+  }
+  public static double lens(double subject_distance, double focal_length) {
+    double image_distance = (1 / ((1 / focal_length) - (1 / subject_distance)));
+    double magnification = (-(image_distance / subject_distance));
+    return magnification;
+  }
+  public static double lift(double weight, double height, double time) {
+    double force = weight;
+    double speed = (height / time);
+    double power = (force * speed);
+    return power;
+  }
 
 
     public static void main(String args[]) {
