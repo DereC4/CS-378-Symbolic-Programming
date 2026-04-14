@@ -307,3 +307,78 @@
 	       (notsame cntxt fang-marks yes))
 	 (conclude cntxt poisonous yes tally -300))
 )
+
+; derek code here 123456789
+; 5. Texas Rat Snake
+(rule106 ($and ($or (same cntxt color brown)
+                    (same cntxt color yellow)
+                    (same cntxt color grey))
+               (same cntxt pattern blotches)
+               ($or (same cntxt size medium)
+                    (same cntxt size large))
+               (notsame cntxt triangular-head yes))
+         (conclude cntxt identity texas-rat-snake tally 700))
+
+(rule106a (same cntxt identity texas-rat-snake)
+          (conclude cntxt latin-name "Pantherophis obsoletus" tally 1000))
+
+; 6. Common Kingsnake
+(rule107 ($and (same cntxt color black)
+               ($or (same cntxt color white)
+                    (same cntxt color yellow))
+               ($or (same cntxt pattern bands)
+                    (same cntxt pattern speckles))
+               (notsame cntxt poisonous yes))
+         (conclude cntxt identity common-kingsnake tally 800))
+
+(rule107a (same cntxt identity common-kingsnake)
+          (conclude cntxt latin-name "Lampropeltis getula" tally 1000))
+
+; 7. Striped Whipsnake 
+(rule108 ($and ($or (same cntxt color brown)
+                    (same cntxt color black)
+                    (same cntxt color grey))
+               (same cntxt pattern stripes)
+               (same cntxt thickness thin)
+               (same cntxt size large))
+         (conclude cntxt identity striped-whipsnake tally 750))
+
+(rule108a (same cntxt identity striped-whipsnake)
+          (conclude cntxt latin-name "Masticophis taeniatus" tally 1000))
+
+; 8. Plains Garter Snake
+(rule109 ($and (same cntxt pattern stripes)
+               ($or (same cntxt color green)
+                    (same cntxt color brown)
+                    (same cntxt color black))
+               (same cntxt thickness medium)
+               ($or (same cntxt environment grass)
+                    (same cntxt environment near-water)))
+         (conclude cntxt identity plains-garter-snake tally 700))
+
+(rule109a (same cntxt identity plains-garter-snake)
+          (conclude cntxt latin-name "Thamnophis radix" tally 1000))
+
+; 9. Western Coachwhip 
+(rule110 ($and ($or (same cntxt color tan)
+                    (same cntxt color brown)
+                    (same cntxt color pink))
+               (same cntxt pattern braided)
+               (same cntxt thickness thin)
+               (same cntxt size large))
+         (conclude cntxt identity western-coachwhip tally 850))
+
+(rule110a (same cntxt identity western-coachwhip)
+          (conclude cntxt latin-name "Masticophis flagellum testaceus" tally 1000))
+
+; 10. Yellowbelly Racer
+(rule111 ($and (same cntxt pattern solid)
+               ($or (same cntxt color green)
+                    (same cntxt color brown)
+                    (same cntxt color grey))
+               (same cntxt belly-color yellow)
+               (same cntxt thickness thin))
+         (conclude cntxt identity yellowbelly-racer tally 850))
+
+(rule111a (same cntxt identity yellowbelly-racer)
+          (conclude cntxt latin-name "Coluber constrictor flaviventris" tally 1000))
