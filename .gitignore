@@ -1,0 +1,26 @@
+# Compiled output
+/target/
+/classes/
+/lib/
+/checkouts/
+/native/
+*.jar
+*.class
+
+# Leiningen & Boot
+.lein-deps-sum
+.lein-repl-history
+.lein-plugins/
+.lein-failures
+.boot/
+boot.properties
+
+# Clojure CLI / deps.edn
+.cpcache/
+.nrepl-port
+.shadow-cljs/
+
+# Editor & Local State
+.lsp/
+.calva/
+pom.xml.asc
