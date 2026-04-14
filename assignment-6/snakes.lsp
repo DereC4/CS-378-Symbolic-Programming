@@ -15,13 +15,16 @@
 ;  handy in case he saw a snake - which he also kept handy."
 
 ; (load "/u/cs381k/tmycin/tmycin.lsp")        ; Load the system first
+;; this function is built into TMYCIN kinda like a db schema
 
 (defcontext 'snake
- '((color (tan brown black grey green pink red yellow orange)
+ '((color (tan brown black grey green pink red yellow orange white blue)
 	  ("List the colors of the snake.  If there are"
 	   "multiple colors, use the following format:"
 	   "((color 1.0) ...), for example,"
 	   "((RED 1.0) (YELLOW 1.0) (BLACK 1.0))"))
+   (belly-color (yellow orange white tan red black)
+      ("What is the color of the snake's underside/belly?"))
    (size (tiny small medium large)
 	  ("Give the approximate size of the snake."
 	   "tiny = 11 inches or less, small = 12-18 inches,"
@@ -29,19 +32,9 @@
    (thickness (thin medium heavy)
 	  ("Compared to other snakes, is this snake"
 	   "quite thin, medium, or heavy-bodied?"))
-   (pattern (bands stripes blotches diamonds spots speckles
-		   solid)
-	  ("What pattern(s) are seen on the snake?"
-	   "stripes  = one or more stripes running lengthwise"
-	   "bands    = multiple bands around the body"
-	   "blotches = large contrasting blotches on the back"
-	   "spots    = small, roughly circular spots"
-	   "speckles = non-circular contrasting spots"
-	   "solid    = solid color without pattern"
-	   "If multiple patterns are observed, enter all"
-	   "using the format ((feature 1.0) ...)"))
-   (features (ring-around-neck upturned-nose black-head
-	      black-tail)
+   (pattern (bands stripes blotches diamonds spots speckles solid braided)
+	  ("What pattern(s) are seen on the snake?"))
+   (features (ring-around-neck upturned-nose black-head black-tail)
 	  ("Enter features observed about snake,"
 	   "or UNK if unknown or absent"))
    (rattles nil "Does the snake have rattles on its tail?")
@@ -61,8 +54,11 @@
      texas-coral-snake mexican-milk-snake copperhead
      texas-lined-snake ground-snake western-smooth-earth-snake
      rough-earth-snake bullsnake blotched-water-snake water-moccasin
+     texas-rat-snake hognose-snake common-kingsnake striped-whipsnake
+     texas-indigo-snake plain-bellied-water-snake rough-green-snake
+     plains-garter-snake western-coachwhip yellowbelly-racer
    ))
-   (environment (near-water in-water under-leaves grass woods)
+   (environment (near-water in-water under-leaves grass woods tree)
 	  "What is the environment where the snake was seen?")
    (behavior (aggressive playing-dead)
 	  "Enter any unusual behaviors observed,"
@@ -310,6 +306,7 @@
 
 ; derek code here 123456789
 ; 5. Texas Rat Snake
+;; 106a is a follow up question concldue lets u spit out 1 fatc per rule
 (rule106 ($and ($or (same cntxt color brown)
                     (same cntxt color yellow)
                     (same cntxt color grey))
