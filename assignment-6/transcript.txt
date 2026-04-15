@@ -1,0 +1,147 @@
+
+* (doconsult)
+
+
+What is the COLOR of SNAKE0?
+    List the colors of the snake.  If there are
+    multiple colors, use the following format:
+    ((color 1.0) ...), for example,
+    ((RED 1.0) (YELLOW 1.0) (BLACK 1.0))
+    Expected values are: (TAN BROWN BLACK GREY GREEN PINK RED YELLOW ORANGE
+                              WHITE BLUE)
+
+green
+What is the SIZE of SNAKE0?
+    Give the approximate size of the snake.
+    tiny = 11 inches or less, small = 12-18 inches,
+    medium = 19-30 inches, large = over 30 inches.
+    Expected values are: (TINY SMALL MEDIUM LARGE)
+
+tiny
+What is the PATTERN of SNAKE0?
+    What pattern(s) are seen on the snake?
+    Expected values are: (BANDS STRIPES BLOTCHES DIAMONDS SPOTS SPECKLES SOLID
+                          BRAIDED)
+
+bands
+Is RATTLES true of SNAKE0?
+    Does the snake have rattles on its tail?
+    Expected values are: Yes/No
+
+yes
+What is the FEATURES of SNAKE0?
+    Enter features observed about snake,
+    or UNK if unknown or absent
+    Expected values are: (RING-AROUND-NECK UPTURNED-NOSE BLACK-HEAD BLACK-TAIL)
+
+black-tail
+What is the THICKNESS of SNAKE0?
+    Compared to other snakes, is this snake
+    quite thin, medium, or heavy-bodied?
+    Expected values are: (THIN MEDIUM HEAVY)
+
+thin
+What is the ENVIRONMENT of SNAKE0?
+    What is the environment where the snake was seen?
+    Expected values are: (NEAR-WATER IN-WATER UNDER-LEAVES GRASS WOODS TREE)
+
+in-water
+Is TRIANGULAR-HEAD true of SNAKE0?
+    Does the snake have a triangular head,
+    noticeably larger than its neck?
+    Expected values are: Yes/No
+
+no
+Is BITTEN true of SNAKE0?
+    Has someone been bitten by this snake?
+    Expected values are: Yes/No
+
+no
+
+
+The conclusions for SNAKE0 are as follows:
+
+
+IDENTITY :  RATTLESNAKE (0.80)  ROUGH-GREEN-SNAKE (0.50)
+
+
+LATIN-NAME :  Sistrurus (0.80)  Opheodrys aestivus (0.50)
+
+
+POISONOUS :  YES (0.80)
+SNAKE0
+* why
+
+debugger invoked on a UNBOUND-VARIABLE @10006EC989 in thread
+#<THREAD tid=6300 "main thread" RUNNING {1100C38003}>:
+  The variable WHY is unbound.
+
+Type HELP for debugger help, or (SB-EXT:EXIT) to exit from SBCL.
+
+restarts (invokable by number or by possibly-abbreviated name):
+  0: [CONTINUE   ] Retry using WHY.
+  1: [USE-VALUE  ] Use specified value.
+  2: [STORE-VALUE] Set specified value and use it.
+  3: [ABORT      ] Exit debugger, returning to top level.
+
+(SB-INT:SIMPLE-EVAL-IN-LEXENV WHY #<NULL-LEXENV>)
+0] whynot
+; in:
+;     (PROGN WHYNOT)
+;
+; caught WARNING:
+;   undefined variable: COMMON-LISP-USER::WHYNOT
+;
+; compilation unit finished
+;   Undefined variable:
+;     WHYNOT
+;   caught 1 WARNING condition
+
+debugger invoked on a UNBOUND-VARIABLE @1000B5E2C0 in thread
+#<THREAD tid=6300 "main thread" RUNNING {1100C38003}>:
+  The variable WHYNOT is unbound.
+
+Type HELP for debugger help, or (SB-EXT:EXIT) to exit from SBCL.
+
+restarts (invokable by number or by possibly-abbreviated name):
+  0: [CONTINUE   ] Retry using WHYNOT.
+  1: [USE-VALUE  ] Use specified value.
+  2: [STORE-VALUE] Set specified value and use it.
+  3: [ABORT      ] Reduce debugger level (to debug level 1).
+  4:               Exit debugger, returning to top level.
+
+((LAMBDA (#:G92)) #<unused argument>)
+   source: (PROGN WHYNOT)
+0[2] (why identity rough-green-snake)
+
+
+The following rule concluded that
+the IDENTITY of SNAKE0 was ROUGH-GREEN-SNAKE (0.50)
+
+
+(RULE113
+ ($AND (SAME CNTXT COLOR GREEN) (SAME CNTXT THICKNESS THIN)
+       (NOTSAME CNTXT ENVIRONMENT TREE))
+ (CONCLUDE CNTXT IDENTITY ROUGH-GREEN-SNAKE TALLY 500))
+SNAKE0
+0[2] (whynot identity texas-rat-snake)
+
+
+The following rule might have concluded that
+the IDENTITY of SNAKE0 was TEXAS-RAT-SNAKE
+
+
+(RULE106
+ ($AND
+  ($OR (SAME CNTXT COLOR BROWN) (SAME CNTXT COLOR YELLOW)
+       (SAME CNTXT COLOR GREY))
+  (SAME CNTXT PATTERN BLOTCHES)
+  ($OR (SAME CNTXT SIZE MEDIUM) (SAME CNTXT SIZE LARGE))
+  (NOTSAME CNTXT TRIANGULAR-HEAD YES))
+ (CONCLUDE CNTXT IDENTITY TEXAS-RAT-SNAKE TALLY 700))
+but it failed on the following condition:
+
+
+($OR (SAME CNTXT COLOR BROWN) (SAME CNTXT COLOR YELLOW) (SAME CNTXT COLOR GREY))returned CF value was NIL
+SNAKE0
+0[2]

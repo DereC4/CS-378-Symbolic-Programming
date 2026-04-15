@@ -302,10 +302,55 @@
 (rule405 ($and (same cntxt bitten yes)
 	       (notsame cntxt fang-marks yes))
 	 (conclude cntxt poisonous yes tally -300))
-)
 
 ; derek code here 123456789
-; 5. Texas Rat Snake
+
+; hognose snake
+(rule102 ($and (same cntxt features upturned-nose)
+               ($or (same cntxt pattern blotches)
+                    (same cntxt thickness heavy))
+               (same cntxt behavior playing-dead))
+         (conclude cntxt identity hognose-snake tally 900))
+
+(rule102a (same cntxt identity hognose-snake)
+          (conclude cntxt latin-name "Heterodon platirhinos" tally 1000))
+
+; rough green snake
+(rule103 ($and (same cntxt color green)
+               (same cntxt thickness thin)
+               (same cntxt pattern solid)
+               (same cntxt environment tree))
+         (conclude cntxt identity rough-green-snake tally 800))
+
+(rule103a (same cntxt identity rough-green-snake)
+          (conclude cntxt latin-name "Opheodrys aestivus" tally 1000))
+
+; texas indigo snake
+(rule104 ($and ($or (same cntxt color black)
+                    (same cntxt color blue))
+               (same cntxt pattern solid)
+               (same cntxt size large)
+               (same cntxt thickness heavy))
+         (conclude cntxt identity texas-indigo-snake tally 750))
+
+(rule104a (same cntxt identity texas-indigo-snake)
+          (conclude cntxt latin-name "Drymarchon melanurus erebennus" tally 1000))
+
+; plain-bellied water snake
+(rule105 ($and (same cntxt pattern solid)
+               ($or (same cntxt color brown)
+                    (same cntxt color black)
+                    (same cntxt color grey))
+               ($or (same cntxt belly-color yellow)
+                    (same cntxt belly-color orange))
+               ($or (same cntxt environment near-water)
+                    (same cntxt environment in-water)))
+         (conclude cntxt identity plain-bellied-water-snake tally 850))
+
+(rule105a (same cntxt identity plain-bellied-water-snake)
+          (conclude cntxt latin-name "Nerodia erythrogaster" tally 1000))
+
+; exas Rat Snake
 ;; 106a is a follow up question concldue lets u spit out 1 fatc per rule
 (rule106 ($and ($or (same cntxt color brown)
                     (same cntxt color yellow)
@@ -319,7 +364,7 @@
 (rule106a (same cntxt identity texas-rat-snake)
           (conclude cntxt latin-name "Pantherophis obsoletus" tally 1000))
 
-; 6. Common Kingsnake
+; Common Kingsnake
 (rule107 ($and (same cntxt color black)
                ($or (same cntxt color white)
                     (same cntxt color yellow))
@@ -331,7 +376,7 @@
 (rule107a (same cntxt identity common-kingsnake)
           (conclude cntxt latin-name "Lampropeltis getula" tally 1000))
 
-; 7. Striped Whipsnake 
+;  Striped Whipsnake 
 (rule108 ($and ($or (same cntxt color brown)
                     (same cntxt color black)
                     (same cntxt color grey))
@@ -343,7 +388,7 @@
 (rule108a (same cntxt identity striped-whipsnake)
           (conclude cntxt latin-name "Masticophis taeniatus" tally 1000))
 
-; 8. Plains Garter Snake
+; plains Garter Snake
 (rule109 ($and (same cntxt pattern stripes)
                ($or (same cntxt color green)
                     (same cntxt color brown)
@@ -356,7 +401,7 @@
 (rule109a (same cntxt identity plains-garter-snake)
           (conclude cntxt latin-name "Thamnophis radix" tally 1000))
 
-; 9. Western Coachwhip 
+; Western Coachwhip 
 (rule110 ($and ($or (same cntxt color tan)
                     (same cntxt color brown)
                     (same cntxt color pink))
@@ -368,7 +413,7 @@
 (rule110a (same cntxt identity western-coachwhip)
           (conclude cntxt latin-name "Masticophis flagellum testaceus" tally 1000))
 
-; 10. Yellowbelly Racer
+; Yellowbelly Racer
 (rule111 ($and (same cntxt pattern solid)
                ($or (same cntxt color green)
                     (same cntxt color brown)
@@ -379,3 +424,15 @@
 
 (rule111a (same cntxt identity yellowbelly-racer)
           (conclude cntxt latin-name "Coluber constrictor flaviventris" tally 1000))
+
+(rule112 ($and (same cntxt features upturned-nose)
+               (same cntxt thickness heavy)
+               (same cntxt pattern blotches)
+               (notsame cntxt behavior playing-dead))
+         (conclude cntxt identity hognose-snake tally 600))
+
+(rule113 ($and (same cntxt color green)
+               (same cntxt thickness thin)
+               (notsame cntxt environment tree))
+         (conclude cntxt identity rough-green-snake tally 500))
+)
