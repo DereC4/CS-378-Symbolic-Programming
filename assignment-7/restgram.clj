@@ -19,6 +19,9 @@
    (quality  ((good 2.5) ))
    (restword (restaurant (restaurants restaurant) place (places place)))
    (command  (show tell what give))
+   (that     (that which who))
+   (serves   (serves serve has have))
+   (street   ((el-camino el-camino-real))) 
    ))
 ; the following commented out: smalllex.clj
 ;   (kindfood   (american bakery chinese ice-cream))
@@ -42,26 +45,29 @@
   (qual     -> ((quality))           (restrictb '>= 'rating $1))
   (qualb    -> (rated above (number)) (restrictb '>= 'rating $3))
   (resttype -> ((kindfood))          (restrict 'foodtype $1))
+  (restname -> ((restaurant))        (restrict 'restaurant $1)) 
 
-  (for-food -> (for (resttype) food ?) $2)
+  (for-food    -> (for (resttype) food ?) $2)
+  (good-for    -> (good for (resttype) food ?) $3)
+  (that-serves -> (that serves (qual)? (resttype) food ?) (do $3 $4))
+
   (loc      -> (in (city))           (restrict 'city $2))
   (loc      -> (in (county))         (restrict 'county $2))
   (loc      -> (in (a/an)? (area))   (restrict 'area $3))
   (loc      -> (on (street))         (restrict 'street $2))
 
-
-(s -> ((cmd) (a/an)? best (resttype)? (restword) (loc)? (for-food)?)
+  (s -> ((cmd) (a/an)? best (resttype)? (restword) (loc)? (loc)? (for-food)?)
         (do (retrieve 'restaurant)
             (retrieve 'rating)
             (postpr '(list (first (sort-by second > (quote $$)))))))
 
-  (s -> ((cmd) (a/an)? (qual)? (resttype)? food (loc)?)
+  (s -> ((cmd) (a/an)? (qual)? (resttype)? food (loc)? (loc)?)
         (retrieve 'restaurant))
 
-  (s -> (how many (qual)? (resttype)? (restword) are there ? (loc)?)
+  (s -> (how many (qual)? (resttype)? (restname)? (restword)? (for-food)? (good-for)? are there ? (loc)? (loc)?)
         (do (retrieve 'restaurant) (postpr '(length (quote $$)))) )
 
-  (s -> ((cmd) (a/an)? (qual)? (resttype)? (restword)? (for-food)? (loc)? (for-food)?)
+  (s -> ((cmd) (a/an)? (qual)? (resttype)? (restname)? (restword)? (for-food)? (good-for)? (loc)? (loc)? (for-food)? (that-serves)?)
         (retrieve 'restaurant))
 ))
 
