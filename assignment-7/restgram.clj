@@ -27,7 +27,6 @@
 ;   (area       (bay-area))
 ;   (restaurant (dennys-restaurant))
 ;   (street     (el-camino-real buchanan))
-   ))
 
 ; Define grammar after defining lexicon.
 
@@ -51,9 +50,10 @@
   (loc      -> (on (street))         (restrict 'street $2))
 
 
-  (s -> ((cmd) (a/an)? best (restword) (loc)? (for-food)?)
+(s -> ((cmd) (a/an)? best (resttype)? (restword) (loc)? (for-food)?)
         (do (retrieve 'restaurant)
-            (postpr '(first (sort-by (fn [x] (getdb x 'rating)) > $$)))))
+            (retrieve 'rating)
+            (postpr '(list (first (sort-by second > (quote $$)))))))
 
   (s -> ((cmd) (a/an)? (qual)? (resttype)? food (loc)?)
         (retrieve 'restaurant))
