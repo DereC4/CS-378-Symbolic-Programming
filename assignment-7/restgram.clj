@@ -1,0 +1,71 @@
+; restgram.clj     Gordon S. Novak Jr.          ; 04 Dec 20; 14 May 21
+; 26 Apr 19; 08 Nov 19
+
+; Natural Language Access to Restaurant Database
+
+; (ask '(show me a good italian restaurant in palo-alto))
+; (ask '(where can i get ice-cream in berkeley))
+; (ask '(show me chinese restaurants rated above 2.5 in los-altos))
+; (ask '(how many chinese restaurants are in los-altos))
+
+; Note: lexicon parts-of-speech must be disjoint from grammar nonterminals.
+
+; The lexicon restlex.lsp defines: restaurant kindfood city county area street
+
+(deflexicon
+ '((a/an     (a an some the))
+   (i/you    (i you we one))
+   (get      (get find obtain eat))
+   (quality  ((good 2.5) ))
+   (restword (restaurant (restaurants restaurant) place (places place)))
+   (command  (show tell what give))
+   ))
+; the following commented out: smalllex.clj
+;   (kindfood   (american bakery chinese ice-cream))
+;   (city       (palo-alto berkeley san-francisco))
+;   (county     (santa-clara))
+;   (area       (bay-area))
+;   (restaurant (dennys-restaurant))
+;   (street     (el-camino-real buchanan))
+   ))
+
+; Define grammar after defining lexicon.
+
+(def grammar
+'(
+  (cmd      -> ((command) me) true)
+  (cmd      -> (what is) true)
+  (cmd      -> (what are) true)
+  (cmd      -> (where is) true)
+  (cmd      -> (where are) true)
+  (cmd      -> (where can (i/you) (get)) true)
+
+  (qual     -> ((quality))           (restrictb '>= 'rating $1))
+  (qualb    -> (rated above (number)) (restrictb '>= 'rating $3))
+  (resttype -> ((kindfood))          (restrict 'foodtype $1))
+
+  (for-food -> (for (resttype) food ?) $2)
+  (loc      -> (in (city))           (restrict 'city $2))
+  (loc      -> (in (county))         (restrict 'county $2))
+  (loc      -> (in (a/an)? (area))   (restrict 'area $3))
+  (loc      -> (on (street))         (restrict 'street $2))
+
+
+  (s -> ((cmd) (a/an)? best (restword) (loc)? (for-food)?)
+        (do (retrieve 'restaurant)
+            (postpr '(first (sort-by (fn [x] (getdb x 'rating)) > $$)))))
+
+  (s -> ((cmd) (a/an)? (qual)? (resttype)? food (loc)?)
+        (retrieve 'restaurant))
+
+  (s -> (how many (qual)? (resttype)? (restword) are there ? (loc)?)
+        (do (retrieve 'restaurant) (postpr '(length (quote $$)))) )
+
+  (s -> ((cmd) (a/an)? (qual)? (resttype)? (restword)? (for-food)? (loc)? (for-food)?)
+        (retrieve 'restaurant))
+))
+
+; thirty is defined in restqueries.clj
+(defn testall []
+  (doseq [sentence thirty]
+    (println) (println sentence) (println (ask sentence)) (println) ) )
