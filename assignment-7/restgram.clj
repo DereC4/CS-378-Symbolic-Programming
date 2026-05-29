@@ -51,24 +51,32 @@
   (good-for    -> (good for (resttype) food ?) $3)
   (that-serves -> (that serves (qual)? (resttype) food ?) (do $3 $4))
 
-  (loc      -> (in (city))           (restrict 'city $2))
+(loc      -> (in (city))           (restrict 'city $2))
   (loc      -> (in (county))         (restrict 'county $2))
   (loc      -> (in (a/an)? (area))   (restrict 'area $3))
   (loc      -> (on (street))         (restrict 'street $2))
+  (loc      -> (on el-camino)        (restrict 'street 'el-camino-real)) 
 
   (s -> ((cmd) (a/an)? best (resttype)? (restword) (loc)? (loc)? (for-food)?)
         (do (retrieve 'restaurant)
             (retrieve 'rating)
-            (postpr '(list (first (sort-by second > (quote $$)))))))
-
-  (s -> ((cmd) (a/an)? (qual)? (resttype)? food (loc)? (loc)?)
-        (retrieve 'restaurant))
+            (retrieve 'streetno)
+            (retrieve 'street)
+            (postpr '(first (sort-by second > (quote $$))))))
 
   (s -> (how many (qual)? (resttype)? (restname)? (restword)? (for-food)? (good-for)? are there ? (loc)? (loc)?)
-        (do (retrieve 'restaurant) (postpr '(length (quote $$)))) )
+        (do (retrieve 'restaurant) 
+            (postpr '(length (quote $$)))))
 
   (s -> ((cmd) (a/an)? (qual)? (resttype)? (restname)? (restword)? (for-food)? (good-for)? (loc)? (loc)? (for-food)? (that-serves)?)
-        (retrieve 'restaurant))
+        (do (retrieve 'restaurant)
+            (retrieve 'streetno)
+            (retrieve 'street)))
+
+  (s -> ((cmd) (a/an)? (qual)? (resttype)? food (loc)? (loc)?)
+        (do (retrieve 'restaurant)
+            (retrieve 'streetno)
+            (retrieve 'street)))
 ))
 
 ; thirty is defined in restqueries.clj
